@@ -1,0 +1,241 @@
+<div align="center">
+
+  <h1 style="margin: 0; font-size: 2.4em;">
+    NeurIPS 2026<br>
+    MotionGrounder: Grounded Multi-Object Motion Transfer via Diffusion Transformer
+  </h1>
+
+  <h4 style="margin: 15px 0; color: #2c3e50;">
+    🚀 A training-free DiT framework that transfers the motion of every object in a reference video and grounds each object caption to its object.
+  </h4>
+
+  [![ArXiv](https://img.shields.io/badge/arXiv-2604.00853-b31b1b.svg)](https://arxiv.org/abs/2604.00853)
+  [![OpenReview](https://img.shields.io/badge/OpenReview-NeurIPS%202026-8c1b13.svg)](https://openreview.net/forum?id=LIXr6DYzVA)
+  [![Project Page](https://img.shields.io/badge/Project-Page-green)](https://kaist-viclab.github.io/motiongrounder-site/)
+  [![Dataset](https://img.shields.io/badge/Dataset-Google%20Drive-blue)](https://drive.google.com/file/d/1jBkU7AoOmeFdcYeSCzrK1cvcf_o0D5oK/view?usp=sharing)
+
+</div>
+
+<div align="center">
+  <b>
+    <a href="https://sateodoro.github.io">Samuel Teodoro</a><sup>1</sup>,
+    <a href="https://therealchenyun.github.io">Yun Chen</a><sup>1</sup>,
+    <a href="https://agusgun.github.io">Agus Gunawan</a><sup>1</sup>,
+    <a href="https://sites.google.com/view/sooyekim">Soo Ye Kim</a><sup>2</sup>,
+    <a href="https://sites.google.com/view/ozbro">Jihyong Oh</a><sup>3&dagger;</sup>,
+    <a href="https://viclab.kaist.ac.kr/professor">Munchurl Kim</a><sup>1&dagger;</sup>
+  </b>
+  <br>
+  <span style="font-size: 1em; color: #555;"><sup>1</sup>KAIST, <sup>2</sup>Adobe Research, <sup>3</sup>Chung-Ang University</span>
+  <br>
+  <span style="font-size: 0.9em; color: #777;"><sup>&dagger;</sup>Co-Corresponding Authors</span>
+</div>
+
+<br>
+
+## 💿 Introduction
+
+MotionGrounder transfers the motion of **multiple objects** from a reference video to a new video
+described by a target caption, and keeps **each object caption on its own object**. You supply the
+reference video, one mask per object, and a caption whose object phrases are tagged to those masks.
+
+Two components do the work, both applied at inference time on CogVideoX-5B:
+
+- **FMS** (Flow-based Motion Signal) turns optical flow of the reference video into patch
+  trajectories and guides the attention-implied motion of the generated video towards them.
+- **OCAL** (Object-Caption Alignment Loss) pulls the text-video attention of each object phrase
+  inside its object's region and pushes it away from the rest of the frame.
+
+No training or fine-tuning is needed: both losses optimize the video latent during the first
+denoising steps.
+
+## 📑 Table of Contents
+
+- [🔥 News](#-news)
+- [🔧 Quick Start](#-quick-start)
+- [🗂 Repository Layout](#-repository-layout)
+- [📁 Data Format](#-data-format)
+- [🚀 Inference](#-inference)
+- [🚧 TODO](#-todo)
+- [🙏 Acknowledgments](#-acknowledgments)
+- [📜 License](#-license)
+- [📮 Contact](#-contact)
+- [📄 Citation](#-citation)
+
+## 🔥 News
+
+- **2026.11.27**: 🎉 We released the MotionGrounder inference code.
+- **2026.11.20**: 📚 We released the **MotionGrounder benchmark**! Download it [here](https://drive.google.com/file/d/1jBkU7AoOmeFdcYeSCzrK1cvcf_o0D5oK/view?usp=sharing).
+- **2026.09.25**: 🎉 MotionGrounder was accepted to **NeurIPS 2026**!
+
+## 🔧 Quick Start
+
+1.  **Clone the repository:**
+
+    ```bash
+    git clone https://github.com/KAIST-VICLab/MotionGrounder.git
+    cd MotionGrounder
+    ```
+
+2.  **Install dependencies:**
+
+    ```bash
+    # 1. Create and activate a conda environment
+    conda create -n motiongrounder python=3.10
+    conda activate motiongrounder
+
+    # 2. Install PyTorch (choose the build matching your CUDA)
+    pip install torch==2.4.0 torchvision==0.19.0 --index-url https://download.pytorch.org/whl/cu121
+
+    # 3. Install the remaining dependencies
+    pip install -r requirements.txt
+    ```
+
+    [CogVideoX-5B](https://huggingface.co/THUDM/CogVideoX-5b) and the GMFlow optical-flow
+    weights are downloaded automatically on the first run.
+
+3.  **Download the MotionGrounder benchmark:**
+
+    ```bash
+    python scripts/download_dataset.py
+    ```
+
+    This fetches `MotionGrounder_dataset.zip` (502 MB) and extracts it to
+    `MotionGrounder/MotionGrounder-Dataset/`, which is where `inference.py` looks by default.
+    The benchmark holds 52 videos of 24 frames with per-object masks and three target prompts
+    each (*Caption*, *Subject*, *Scene*), 156 video-prompt pairs in total.
+
+    To download it by hand instead, grab
+    [`MotionGrounder_dataset.zip`](https://drive.google.com/file/d/1jBkU7AoOmeFdcYeSCzrK1cvcf_o0D5oK/view?usp=sharing),
+    unzip it in the repository root and rename `dataset/` to `MotionGrounder-Dataset/`.
+
+## 🗂 Repository Layout
+
+```bash
+MotionGrounder/
+├─ inference.py                      # Entry point: one video, or the whole benchmark
+├─ configs/
+│  └─ motiongrounder.yaml            # Paper settings for CogVideoX-5B
+├─ motiongrounder/
+│  ├─ pipeline.py                    # MotionGrounder: latent optimization with FMS + OCAL, then sampling
+│  ├─ fms.py                         # Reference motion signal from GMFlow optical flow
+│  ├─ attention.py                   # Attention processor, attention motion flow, text-video attention
+│  └─ transformer.py                 # CogVideoX-5B transformer with the attention hooks
+├─ scripts/
+│  ├─ download_dataset.py            # Fetches and unpacks MotionGrounder-Dataset/
+│  └─ run_inference.sh               # Full benchmark with paper defaults
+├─ MotionGrounder-Dataset/           # Unzipped benchmark (see Quick Start step 3)
+└─ requirements.txt
+```
+
+## 📁 Data Format
+
+```bash
+MotionGrounder-Dataset/
+├─ frames/
+│  └─ <video_id>/                    # 00000000.png ... 00000023.png, 720x480
+├─ masks/
+│  └─ <video_id>/
+│     └─ obj_<k>/                    # one binary .png per frame for object k
+├─ videos/<video_id>.mp4             # the same 24 frames as a video
+├─ prompts/
+│  ├─ caption.json                   # Caption prompt: describes the source video
+│  ├─ subject.json                   # Subject prompt: new objects, source background kept
+│  └─ scene.json                     # Scene prompt: new objects in a new scene
+└─ metadata.json                     # per-video source, object count and prompts
+```
+
+Each prompt file maps a video id to its prompt. Every object phrase is wrapped in the tag of its
+mask folder, so `<obj_k>` refers to `masks/<video_id>/obj_k/`:
+
+```json
+{"0d284ff4c2": "A <obj_1>owl with golden eyes</obj_1> with dark brown and white feather is perched on a mossy rock in a vast field."}
+```
+
+To use your own video, keep this layout: one folder of frames (or an `.mp4`), one mask folder per
+object named `obj_1`, `obj_2`, ..., and a prompt that tags each object with the same number.
+
+## 🚀 Inference
+
+Run the whole benchmark (52 videos × 3 prompts) with the paper's settings:
+
+```bash
+sh scripts/run_inference.sh
+```
+
+Results are written to `outputs/motiongrounder/<prompt_type>/<video_id>/results.mp4`. Finished
+videos are skipped, so an interrupted run can be resumed. To spread the work over several GPUs,
+start one process per GPU with `CUDA_VISIBLE_DEVICES` and a different `--video_ids` subset.
+
+One video takes about 8 minutes (493 s) and about 32 GB of GPU memory on an NVIDIA RTX A6000, not counting model loading. Results can differ slightly between runs even with the same seed, because some GPU operations are not deterministic.
+
+Run a single video with your own prompt:
+
+```bash
+python inference.py \
+  --video MotionGrounder-Dataset/frames/0d284ff4c2 \
+  --masks MotionGrounder-Dataset/masks/0d284ff4c2 \
+  --prompt "A <obj_1>white snowy owl</obj_1> is perched on a wooden fence at dusk." \
+  --output_dir outputs/owl
+```
+
+Useful arguments:
+
+| Argument | Default | Meaning |
+|---|---|---|
+| `--video_ids` | all | Run only the listed benchmark videos |
+| `--prompt_types` | `caption subject scene` | Benchmark prompt types to run |
+| `--seed` | `42` | Random seed |
+| `--config` | `configs/motiongrounder.yaml` | Settings file |
+
+Main settings in `configs/motiongrounder.yaml`:
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `fms_blocks` | `[20]` | DiT block whose attention is guided by **FMS** |
+| `ocal_blocks` | `[10]` | DiT block whose attention is guided by **OCAL** |
+| `lambda_fms`, `lambda_ocal` | `1.25`, `1.0` | Loss weights |
+| `fms_timestep_range`, `ocal_timestep_range` | `[50, 35]` | Guidance during the first 15 of 50 denoising steps |
+| `optimization_steps` | `5` | Latent updates per guided step |
+| `lr` | `[0.002, 0.001]` | Learning rate, decayed linearly over the guided steps |
+| `guidance_scale` | `7` | Classifier-free guidance |
+
+## 🚧 TODO
+
+- [x] Release paper.
+- [x] Release the MotionGrounder benchmark.
+- [x] Release inference code.
+- [ ] Release evaluation code (OGS, MGS and the other metrics reported in the paper).
+
+## 🙏 Acknowledgments
+
+We thank the open-source community, in particular
+[CogVideoX](https://github.com/THUDM/CogVideo),
+[Diffusers](https://github.com/huggingface/diffusers),
+[DiTFlow](https://github.com/ditflow/ditflow),
+[FLATTEN](https://github.com/yrcong/flatten) and
+[PTLFlow](https://github.com/hmorimitsu/ptlflow),
+whose work this implementation builds on.
+
+## 📜 License
+
+This project is licensed under the [Apache License 2.0](LICENSE). The CogVideoX-5B weights are
+subject to their own [license](https://huggingface.co/THUDM/CogVideoX-5b).
+
+## 📮 Contact
+
+For any questions, please feel free to reach out to Samuel Teodoro
+[@sateodoro](https://github.com/sateodoro), email: sateodoro@kaist.ac.kr
+
+## 📄 Citation
+
+If you find our work useful, please consider citing:
+
+```bibtex
+@inproceedings{teodoro2026motiongrounder,
+  title={MotionGrounder: Grounded Multi-Object Motion Transfer via Diffusion Transformer},
+  author={Teodoro, Samuel and Chen, Yun and Gunawan, Agus and Kim, Soo Ye and Oh, Jihyong and Kim, Munchurl},
+  booktitle={Advances in Neural Information Processing Systems (NeurIPS)},
+  year={2026}
+}
+```

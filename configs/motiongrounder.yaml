@@ -1,0 +1,20 @@
+model: THUDM/CogVideoX-5b
+height: 480
+width: 720
+video_length: 24
+num_inference_steps: 50
+guidance_scale: 7
+negative_prompt: "bad quality, distortions, unrealistic, distorted image, watermark, signature"
+seed: 42
+
+fms_blocks: [20]
+ocal_blocks: [10]
+injection_blocks: [0]
+fms_timestep_range: [50, 35]
+ocal_timestep_range: [50, 35]
+optimization_steps: 5
+lr: [0.002, 0.001]
+temperature: 2
+lambda_fms: 1.25
+lambda_ocal: 1.0
+gradient_checkpointing: true
