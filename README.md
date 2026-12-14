@@ -62,6 +62,7 @@ denoising steps.
 - [🗂 Repository Layout](#-repository-layout)
 - [📁 Data Format](#-data-format)
 - [🚀 Inference](#-inference)
+- [🩺 Troubleshooting](#-troubleshooting)
 - [🚧 TODO](#-todo)
 - [🙏 Acknowledgments](#-acknowledgments)
 - [📜 License](#-license)
@@ -321,6 +322,16 @@ To see what each loss does on its own, set the other one's weight to zero:
 
 - **FMS only** (motion guidance): `lambda_ocal: 0`
 - **OCAL only** (object grounding): `lambda_fms: 0`
+
+## 🩺 Troubleshooting
+
+- **Nothing is generated and there is no error**: `results.mp4` already exists in the output folder.
+  Use a new `--output_dir`, or move the old result.
+- **A shape or reshape error early in a run**: check that each object has exactly 24 masks and the
+  video has at least 24 frames.
+- **`--video, --masks and --prompt must be given together`**: your own video needs all three.
+- **Out of GPU memory**: a run needs about 32 GB. Keep `gradient_checkpointing: true` and close other
+  programs using the GPU.
 
 ## 🚧 TODO
 
