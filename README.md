@@ -317,6 +317,11 @@ python inference.py --config configs/custom.yaml --output_dir outputs/custom
 
 Use a new `--output_dir`, or videos that are already finished will be skipped.
 
+To see what each loss does on its own, set the other one's weight to zero:
+
+- **FMS only** (motion guidance): `lambda_ocal: 0`
+- **OCAL only** (object grounding): `lambda_fms: 0`
+
 ## 🚧 TODO
 
 - [x] Release paper.
