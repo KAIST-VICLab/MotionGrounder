@@ -240,9 +240,10 @@ If you find our work useful, please consider citing:
 
 ```bibtex
 @inproceedings{teodoro2026motiongrounder,
-  title={MotionGrounder: Grounded Multi-Object Motion Transfer via Diffusion Transformer},
+  title={{MotionGrounder}: Grounded Multi-Object Motion Transfer via Diffusion Transformer},
   author={Teodoro, Samuel and Chen, Yun and Gunawan, Agus and Kim, Soo Ye and Oh, Jihyong and Kim, Munchurl},
   booktitle={Advances in Neural Information Processing Systems (NeurIPS)},
-  year={2026}
+  year={2026},
+  url={https://openreview.net/forum?id=LIXr6DYzVA}
 }
 ```
