@@ -244,8 +244,15 @@ outputs/motiongrounder/
       └─ results.mp4                 # 24 frames, 720x480, 8 fps
 ```
 
-Finished videos are skipped, so an interrupted run can be resumed. To spread the work over several GPUs,
-start one process per GPU with `CUDA_VISIBLE_DEVICES` and a different `--video_ids` subset.
+Finished videos are skipped, so an interrupted run can be resumed. To use several GPUs, start one
+process per GPU with a different part of the benchmark, for example one prompt type each:
+
+```bash
+CUDA_VISIBLE_DEVICES=0 python inference.py --prompt_types caption &
+CUDA_VISIBLE_DEVICES=1 python inference.py --prompt_types subject &
+CUDA_VISIBLE_DEVICES=2 python inference.py --prompt_types scene &
+wait
+```
 
 One video takes about 8 minutes (493 s) and about 32 GB of GPU memory on an NVIDIA RTX A6000, not counting model loading. Results can differ slightly between runs even with the same seed, because some GPU operations are not deterministic.
 
