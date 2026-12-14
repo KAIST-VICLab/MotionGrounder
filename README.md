@@ -205,9 +205,7 @@ The three prompts of the `helicopter` video, for example:
 When writing your own prompts:
 
 - tag every object that has a mask folder, and no others
-- give each object a different phrase, e.g. "brown dog" and "white dog"; repeated phrases can be
-  matched to the wrong mask
-- don't repeat a tagged phrase elsewhere in the prompt
+- give each object a different phrase, e.g. "brown dog" and "white dog"
 
 ### Using Your Own Video
 
@@ -228,6 +226,14 @@ Run the whole benchmark (52 videos × 3 prompts) with the paper's settings:
 ```bash
 sh scripts/run_inference.sh
 ```
+
+To try a single benchmark video first:
+
+```bash
+python inference.py --video_ids helicopter --prompt_types subject
+```
+
+This turns the helicopter into a tank and the crew member into a soldier.
 
 Results are written to `outputs/motiongrounder/<prompt_type>/<video_id>/results.mp4`. Finished
 videos are skipped, so an interrupted run can be resumed. To spread the work over several GPUs,
