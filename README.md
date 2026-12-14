@@ -235,8 +235,16 @@ python inference.py --video_ids helicopter --prompt_types subject
 
 This turns the helicopter into a tank and the crew member into a soldier.
 
-Results are written to `outputs/motiongrounder/<prompt_type>/<video_id>/results.mp4`. Finished
-videos are skipped, so an interrupted run can be resumed. To spread the work over several GPUs,
+Each result gets its own folder:
+
+```bash
+outputs/motiongrounder/
+└─ <prompt_type>/                    # caption, subject or scene
+   └─ <video_id>/
+      └─ results.mp4                 # 24 frames, 720x480, 8 fps
+```
+
+Finished videos are skipped, so an interrupted run can be resumed. To spread the work over several GPUs,
 start one process per GPU with `CUDA_VISIBLE_DEVICES` and a different `--video_ids` subset.
 
 One video takes about 8 minutes (493 s) and about 32 GB of GPU memory on an NVIDIA RTX A6000, not counting model loading. Results can differ slightly between runs even with the same seed, because some GPU operations are not deterministic.
