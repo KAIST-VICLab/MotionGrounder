@@ -105,6 +105,14 @@ denoising steps.
     | [CogVideoX-5B](https://huggingface.co/THUDM/CogVideoX-5b) | 21.5 GB | Video generation |
     | [GMFlow](https://github.com/haofeixu/gmflow) (`things`) | 19 MB | Optical flow of the reference video |
 
+    By default they go to `~/.cache/huggingface` and `~/.cache/torch`. To store them somewhere else,
+    set these before running:
+
+    ```bash
+    export HF_HOME=/path/to/huggingface    # CogVideoX-5B
+    export TORCH_HOME=/path/to/torch       # GMFlow
+    ```
+
 3.  **Download the MotionGrounder benchmark:**
 
     ```bash
