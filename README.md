@@ -302,6 +302,11 @@ Main settings in `configs/motiongrounder.yaml`:
 | `optimization_steps` | `5` | Latent updates per guided step |
 | `lr` | `[0.002, 0.001]` | Learning rate, decayed linearly over the guided steps |
 | `guidance_scale` | `7` | Classifier-free guidance |
+| `num_inference_steps` | `50` | Denoising steps |
+| `temperature` | `2` | Sharpness of the attention maps used by both losses; higher is sharper |
+| `injection_blocks` | `[0]` | DiT block that reuses the reference video's attention keys and values in guided steps |
+| `negative_prompt` | see file | What to steer away from |
+| `gradient_checkpointing` | `true` | Saves GPU memory at the cost of speed |
 
 ## 🚧 TODO
 
