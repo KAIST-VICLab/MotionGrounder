@@ -72,6 +72,7 @@ denoising steps.
 
 - **2026.11.27**: 🎉 We released the MotionGrounder inference code.
 - **2026.11.20**: 📚 We released the **MotionGrounder benchmark**! Download it [here](https://drive.google.com/file/d/1jBkU7AoOmeFdcYeSCzrK1cvcf_o0D5oK/view?usp=sharing).
+- **2026.11.19**: 📄 The camera-ready version is now on [arXiv](https://arxiv.org/abs/2604.00853).
 - **2026.09.25**: 🎉 MotionGrounder was accepted to **NeurIPS 2026**!
 
 ## 🔧 Quick Start
