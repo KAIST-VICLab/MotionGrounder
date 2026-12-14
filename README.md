@@ -202,8 +202,17 @@ The three prompts of the `helicopter` video, for example:
 | *Subject* | `A <obj_2>soldier</obj_2> is walking toward a <obj_1>tank</obj_1> on a helipad.` |
 | *Scene* | `A <obj_2>soldier</obj_2> is walking toward a <obj_1>tank</obj_1> in a desert battlefield.` |
 
-To use your own video, keep this layout: one folder of frames (or an `.mp4`), one mask folder per
-object named `obj_1`, `obj_2`, ..., and a prompt that tags each object with the same number.
+### Using Your Own Video
+
+Keep the layout above: one folder of frames (or an `.mp4`), one mask folder per object named
+`obj_1`, `obj_2`, ..., and a prompt that tags each object with the same number. Before running,
+check that:
+
+- the video has at least 24 frames; only the first 24 are used
+- each object has exactly 24 masks, one per frame used; extra masks are not cut off
+- frames and masks are `.png` or `.jpg` files with a frame number in the name
+- masks are white (255) on the object and black (0) elsewhere
+- frames are 3:2, since they are resized to 720x480 without cropping
 
 ## 🚀 Inference
 
