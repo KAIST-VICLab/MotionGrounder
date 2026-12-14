@@ -164,8 +164,11 @@ MotionGrounder-Dataset/
 ├─ prompts/
 │  ├─ caption.json                   # Caption prompt: describes the source video
 │  ├─ subject.json                   # Subject prompt: new objects, source background kept
-│  └─ scene.json                     # Scene prompt: new objects in a new scene
-└─ metadata.json                     # per-video source, object count and prompts
+│  ├─ scene.json                     # Scene prompt: new objects in a new scene
+│  └─ long_captions.json             # long captions the prompts were summarized from
+├─ metadata.json                     # per-video source, object count, prompts and long caption
+├─ metadata.csv                      # the main fields of metadata.json as a table
+└─ README.md                         # how the benchmark was built
 ```
 
 Each prompt file maps a video id to its prompt. Every object phrase is wrapped in the tag of its
