@@ -98,8 +98,12 @@ denoising steps.
     pip install -r requirements.txt
     ```
 
-    [CogVideoX-5B](https://huggingface.co/THUDM/CogVideoX-5b) and the GMFlow optical-flow
-    weights are downloaded automatically on the first run.
+    These are downloaded automatically on the first run:
+
+    | Model | Size | Used for |
+    |---|---|---|
+    | [CogVideoX-5B](https://huggingface.co/THUDM/CogVideoX-5b) | 21.5 GB | Video generation |
+    | [GMFlow](https://github.com/haofeixu/gmflow) (`things`) | 19 MB | Optical flow of the reference video |
 
 3.  **Download the MotionGrounder benchmark:**
 
