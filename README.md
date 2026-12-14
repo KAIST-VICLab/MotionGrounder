@@ -259,6 +259,9 @@ python inference.py \
   --output_dir outputs/owl
 ```
 
+The result is saved as `outputs/owl/results.mp4`. If that file already exists, the run is skipped,
+so use a new `--output_dir` for each prompt or seed you try.
+
 Useful arguments:
 
 | Argument | Default | Meaning |
