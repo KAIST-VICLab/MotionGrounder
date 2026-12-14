@@ -269,6 +269,16 @@ python inference.py \
 The result is saved as `outputs/owl/results.mp4`. If that file already exists, the run is skipped,
 so use a new `--output_dir` for each prompt or seed you try.
 
+The reference video can also be an `.mp4`:
+
+```bash
+python inference.py \
+  --video my_video.mp4 \
+  --masks my_masks \
+  --prompt "A <obj_1>tiger</obj_1> walks on snow." \
+  --output_dir outputs/tiger
+```
+
 Useful arguments:
 
 | Argument | Default | Meaning |
