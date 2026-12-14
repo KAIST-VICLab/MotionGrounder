@@ -283,6 +283,9 @@ Useful arguments:
 
 | Argument | Default | Meaning |
 |---|---|---|
+| `--video`, `--masks`, `--prompt` | none | Run your own video; all three are needed together |
+| `--dataset_dir` | `MotionGrounder-Dataset` | Benchmark folder, used when `--video` is not given |
+| `--output_dir` | `outputs/motiongrounder` | Where results are saved |
 | `--video_ids` | all | Run only the listed benchmark videos |
 | `--prompt_types` | `caption subject scene` | Benchmark prompt types to run |
 | `--seed` | `42` | Random seed |
