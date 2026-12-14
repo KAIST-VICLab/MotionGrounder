@@ -308,6 +308,15 @@ Main settings in `configs/motiongrounder.yaml`:
 | `negative_prompt` | see file | What to steer away from |
 | `gradient_checkpointing` | `true` | Saves GPU memory at the cost of speed |
 
+To change a setting, copy the file, edit the copy and pass it with `--config`:
+
+```bash
+cp configs/motiongrounder.yaml configs/custom.yaml
+python inference.py --config configs/custom.yaml --output_dir outputs/custom
+```
+
+Use a new `--output_dir`, or videos that are already finished will be skipped.
+
 ## 🚧 TODO
 
 - [x] Release paper.
