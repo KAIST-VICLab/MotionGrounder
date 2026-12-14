@@ -171,6 +171,22 @@ MotionGrounder-Dataset/
 └─ README.md                         # how the benchmark was built
 ```
 
+### Benchmark Statistics
+
+- **Videos:** 52, each with 24 frames at 720x480
+- **Video-prompt pairs:** 156 (three prompts per video)
+- **Objects:** 110, with 2,640 masks
+- **Sources:** YouTube-VOS 2019 (29), DAVIS 2017 (19), ConMo (4)
+
+Videos by number of objects, as grouped in the paper:
+
+- **1 object:** 21 videos
+- **2 objects:** 16 videos
+- **3 objects:** 10 videos
+- **4 or more:** 5 videos (up to 8 objects)
+
+### Prompt Format
+
 Each prompt file maps a video id to its prompt. Every object phrase is wrapped in the tag of its
 mask folder, so `<obj_k>` refers to `masks/<video_id>/obj_k/`:
 
