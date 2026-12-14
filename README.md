@@ -346,7 +346,8 @@ We thank the open-source community, in particular
 [CogVideoX](https://github.com/THUDM/CogVideo),
 [Diffusers](https://github.com/huggingface/diffusers),
 [DiTFlow](https://github.com/ditflow/ditflow),
-[FLATTEN](https://github.com/yrcong/flatten) and
+[FLATTEN](https://github.com/yrcong/flatten),
+[GMFlow](https://github.com/haofeixu/gmflow) and
 [PTLFlow](https://github.com/hmorimitsu/ptlflow),
 whose work this implementation builds on.
 
