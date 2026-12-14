@@ -202,6 +202,13 @@ The three prompts of the `helicopter` video, for example:
 | *Subject* | `A <obj_2>soldier</obj_2> is walking toward a <obj_1>tank</obj_1> on a helipad.` |
 | *Scene* | `A <obj_2>soldier</obj_2> is walking toward a <obj_1>tank</obj_1> in a desert battlefield.` |
 
+When writing your own prompts:
+
+- tag every object that has a mask folder, and no others
+- give each object a different phrase, e.g. "brown dog" and "white dog"; repeated phrases can be
+  matched to the wrong mask
+- don't repeat a tagged phrase elsewhere in the prompt
+
 ### Using Your Own Video
 
 Keep the layout above: one folder of frames (or an `.mp4`), one mask folder per object named
