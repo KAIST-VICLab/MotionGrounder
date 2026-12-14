@@ -194,6 +194,14 @@ mask folder, so `<obj_k>` refers to `masks/<video_id>/obj_k/`:
 {"0d284ff4c2": "A <obj_1>owl with golden eyes</obj_1> with dark brown and white feather is perched on a mossy rock in a vast field."}
 ```
 
+The three prompts of the `helicopter` video, for example:
+
+| Type | Prompt |
+|---|---|
+| *Caption* | `A <obj_2>crew member</obj_2> is walking toward a <obj_1>helicopter</obj_1> on a helipad.` |
+| *Subject* | `A <obj_2>soldier</obj_2> is walking toward a <obj_1>tank</obj_1> on a helipad.` |
+| *Scene* | `A <obj_2>soldier</obj_2> is walking toward a <obj_1>tank</obj_1> in a desert battlefield.` |
+
 To use your own video, keep this layout: one folder of frames (or an `.mp4`), one mask folder per
 object named `obj_1`, `obj_2`, ..., and a prompt that tags each object with the same number.
 
