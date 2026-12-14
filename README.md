@@ -1,8 +1,9 @@
 <div align="center">
 
-  <h1 style="margin: 0; font-size: 2.4em;">
-    NeurIPS 2026<br>
-    MotionGrounder: Grounded Multi-Object Motion Transfer via Diffusion Transformer
+  <h1>
+    <img src="assets/logo.svg" alt="MotionGrounder" width="520"><br>
+    Grounded Multi-Object Motion Transfer via Diffusion Transformer<br>
+    NeurIPS 2026
   </h1>
 
   <h4 style="margin: 15px 0; color: #2c3e50;">
