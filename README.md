@@ -51,6 +51,10 @@ Two components do the work, both applied at inference time on CogVideoX-5B:
 No training or fine-tuning is needed: both losses optimize the video latent during the first
 denoising steps.
 
+<p align="center">
+  <img src="assets/method_overview.png" alt="Overview of MotionGrounder" width="100%">
+</p>
+
 ## 📑 Table of Contents
 
 - [🔥 News](#-news)
