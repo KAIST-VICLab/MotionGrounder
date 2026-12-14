@@ -2,7 +2,8 @@
 
   <h1>
     <img src="assets/logo.svg" alt="MotionGrounder" width="520"><br>
-    Grounded Multi-Object Motion Transfer via Diffusion Transformer<br>
+    Grounded Multi-Object Motion Transfer<br>
+    via Diffusion Transformer<br>
     NeurIPS 2026
   </h1>
 
