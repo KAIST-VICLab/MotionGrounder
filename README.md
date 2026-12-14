@@ -124,6 +124,10 @@ denoising steps.
     The benchmark holds 52 videos of 24 frames with per-object masks and three target prompts
     each (*Caption*, *Subject*, *Scene*), 156 video-prompt pairs in total.
 
+    Options: `--output_dir` extracts it somewhere else, `--keep_archive` keeps the zip, and `--force`
+    downloads it again. If you move the benchmark, pass its path to `inference.py` with
+    `--dataset_dir`.
+
     To download it by hand instead, grab
     [`MotionGrounder_dataset.zip`](https://drive.google.com/file/d/1jBkU7AoOmeFdcYeSCzrK1cvcf_o0D5oK/view?usp=sharing),
     unzip it in the repository root and rename `dataset/` to `MotionGrounder-Dataset/`.
