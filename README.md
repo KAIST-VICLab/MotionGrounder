@@ -367,9 +367,9 @@ If you find our work useful, please consider citing:
 
 ```bibtex
 @inproceedings{teodoro2026motiongrounder,
-  title={{MotionGrounder}: Grounded Multi-Object Motion Transfer via Diffusion Transformer},
-  author={Teodoro, Samuel and Chen, Yun and Gunawan, Agus and Kim, Soo Ye and Oh, Jihyong and Kim, Munchurl},
-  booktitle={Advances in Neural Information Processing Systems (NeurIPS)},
+  title={MotionGrounder: Grounded Multi-Object Motion Transfer via Diffusion Transformer},
+  author={Samuel Teodoro and Yun Chen and Agus Gunawan and Soo Ye Kim and Jihyong Oh and Munchurl Kim},
+  booktitle={The Fortieth Annual Conference on Neural Information Processing Systems},
   year={2026},
   url={https://openreview.net/forum?id=LIXr6DYzVA}
 }
